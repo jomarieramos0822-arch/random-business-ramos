@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Shop Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#000;color:#fff;}
+a{text-decoration:none;color:white}
+
+/* NAV */
+nav{
+position:fixed;top:0;width:100%;
+display:flex;justify-content:space-between;align-items:center;
+padding:20px 60px;background:rgba(0,0,0,.9);
+z-index:1000;
+}
+nav h1{color:#fff;letter-spacing:1px;}
+nav ul{display:flex;gap:25px;list-style:none;}
+nav ul li a:hover{color:#aaa;}
+
+/* HERO */
+.hero{
+min-height:100vh;display:flex;align-items:center;justify-content:space-between;
+padding:140px 80px;background:linear-gradient(135deg,#000,#111);
+}
+.hero img{width:420px;border-radius:20px;box-shadow:0 0 30px #444;}
+.hero-text h2{font-size:48px;}
+.hero-text span{color:#ccc;}
+.hero-text p{opacity:.8;margin:20px 0;}
+
+button{
+padding:12px 28px;border:none;border-radius:30px;
+background:#fff;color:#000;font-weight:600;
+}
+
+/* CONTACT */
+#contact{
+padding:80px;
+background:#111;
+}
+.contact-box{
+max-width:600px;margin:auto;text-align:center;
+}
+.contact-box p{opacity:.8;margin:10px 0;}
+.contact-box input,.contact-box textarea{
+width:100%;padding:14px;margin:10px 0;border-radius:10px;border:none;
+}
+.contact-box button{margin-top:10px;}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>My Personal Collection</h1>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="shop.html">Shop</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero" style="position:relative;">
+  <div class="hero-text">
+    <h2>Your <span>Personal Sports Store</span></h2>
+    <p>Buy quality sports gear with a real shopping experience.</p>
+    <a href="shop.html"><button>Go To Shop</button></a>
+  </div>
+  
+  <div style="text-align:center;">
+    <img src="john2" alt="Owner" style="width:420px;border-radius:20px;box-shadow:0 0 30px #22d3ee;">
+    <p style="margin-top:10px;font-size:18px;font-weight:600;color:#fff;">Owner</p>
+  </div>
+</section>
+
+
+
+
+<section id="Contact" style="background:#111;padding:90px 20px;">
+  <div style="max-width:600px;margin:auto;color:#fff;">
+    <h2 style="text-align:center;margin-bottom:40px;font-size:36px;">Contact Us</h2>
+    
+    <p style="text-align:center;opacity:0.8;margin-bottom:30px;">
+      Interested in a product? Send us a message and you can attach an image for reference!
+    </p>
+    
+    <form id="contactForm" style="display:flex;flex-direction:column;gap:15px;">
+      <input type="text" placeholder="Your Name" required
+             style="padding:14px;border-radius:10px;border:none;font-size:16px;background:#222;color:#fff;">
+      
+      <input type="email" placeholder="Your Email" required
+             style="padding:14px;border-radius:10px;border:none;font-size:16px;background:#222;color:#fff;">
+      
+      <textarea rows="5" placeholder="Your Message" required
+                style="padding:14px;border-radius:10px;border:none;font-size:16px;background:#222;color:#fff;"></textarea>
+      
+      <!-- IMAGE UPLOAD -->
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:14px;opacity:0.8;">
+        Attach an Image (optional):
+        <input type="file" id="imageInput" accept="image/*"
+               style="padding:8px;border-radius:10px;border:none;background:#222;color:#fff;">
+      </label>
+      
+      <button type="submit"
+              style="padding:14px;font-size:16px;border-radius:10px;border:none;background:#fff;color:#000;font-weight:600;cursor:pointer;transition:0.3s;">
+        Send Message
+      </button>
+      
+      <p id="formMessage" style="text-align:center;opacity:0.8;margin-top:10px;"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+// Simulate form submission
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault(); // prevent page reload
+  
+  const name = this.querySelector('input[type="text"]').value;
+  const email = this.querySelector('input[type="email"]').value;
+  const message = this.querySelector('textarea').value;
+  const imageFile = document.getElementById("imageInput").files[0];
+  
+  let imageName = imageFile ? imageFile.name : "No image attached";
+  
+  document.getElementById("formMessage").innerText = 
+    `Thank you, ${name}! Your message has been sent.\n` +
+    `Attached Image: ${imageName}`;
+  
+  this.reset();
+});
+</script>
+<center><p>📍 Digos City, Philippines</p></center>
+<center><p>📞 +63 514 957 659</p></center>
+<center><p>📧 ramosjohncarlo@email.com</p></center>
+
+
+
+</body>
+</html>
+
